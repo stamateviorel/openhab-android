@@ -34,6 +34,7 @@ import org.openhab.habdroid.databinding.DrawerHeaderBinding
 import org.openhab.habdroid.model.ServerConfiguration
 import org.openhab.habdroid.model.Sitemap
 import org.openhab.habdroid.model.WebViewUi
+import org.openhab.habdroid.model.hasWebViewUiInstalled
 import org.openhab.habdroid.model.sortedWithDefaultName
 import org.openhab.habdroid.ui.bridge.MainUiMenu
 import org.openhab.habdroid.ui.bridge.MenuEntry
