@@ -15,7 +15,6 @@ package org.openhab.habdroid.ui.activity
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
@@ -76,6 +75,7 @@ import org.openhab.habdroid.util.getWebViewManager
 import org.openhab.habdroid.util.hasPermissions
 import org.openhab.habdroid.util.isDarkModeActive
 import org.openhab.habdroid.util.orDefaultIfEmpty
+import org.openhab.habdroid.util.resolveThemedColor
 import org.openhab.habdroid.util.toRelativeUrl
 
 abstract class AbstractWebViewFragment :
@@ -346,7 +346,7 @@ abstract class AbstractWebViewFragment :
         Log.d(TAG, "Loading web page $url")
         loadedServerId = requireContext().getPrefs().getActiveServerId()
         webView.setUpForConnection(conn)
-        webView.setBackgroundColor(Color.TRANSPARENT)
+        webView.setBackgroundColor(requireContext().resolveThemedColor(android.R.attr.colorBackground))
 
         val jsInterface = if (ShortcutManagerCompat.isRequestPinShortcutSupported(requireContext())) {
             OHAppInterfaceWithPin(requireContext(), this)
