@@ -3,7 +3,7 @@ name: Test APK
 on:
   push:
     branches:
-      - test-apk-15
+      - test-apk-17
   workflow_dispatch:
 
 permissions:
