@@ -161,12 +161,18 @@ abstract class AbstractWebViewFragment :
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 requireContext().getConnectionFactory().activeFlow.collectLatest { info ->
-                    val usedConnection = webView?.tag as? Connection
-                    val newConnection = info.conn?.connection
+                    val usedConnection = webViewConnection
+                    val newConnection = info.usableConnection
                     if (newConnection != null && newConnection != usedConnection) {
-                        // Stay on the current page if only the connection to the same server changed
                         val sameServer = loadedServerId == info.serverId
-                        loadWebsite(currentSubpage.takeIf { sameServer } ?: urlToLoad)
+                        if (sameServer && usedConnection != null && reachesSamePage(usedConnection, newConnection)) {
+                            // Coming back to the app rebuilds the connection for the current network,
+                            // reloading would only lose the shown page
+                            webView?.tag = newConnection
+                        } else {
+                            // Stay on the current page if only the connection to the same server changed
+                            loadWebsite(currentSubpage.takeIf { sameServer } ?: urlToLoad)
+                        }
                     }
                 }
             }
@@ -456,6 +462,11 @@ abstract class AbstractWebViewFragment :
     }
 
     open fun buildUrl(connection: Connection, url: String): HttpUrl = connection.httpClient.buildUrl(url)
+
+    private fun reachesSamePage(old: Connection, new: Connection) = old.connectionType == new.connectionType &&
+        old.username == new.username &&
+        old.password == new.password &&
+        buildUrl(old, urlToLoad) == buildUrl(new, urlToLoad)
 
     /**
      * Change the visibility of the progress and error indicators and the WebView.
